@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eazy-E | El Padrino del Gangsta Rap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para sintetizador de ritmos West Coast / G-Funk sin archivos externos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Tipografías estilo Hip-Hop Throw-Up, Graffiti, Marker, Old English Compton y lectura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700;800&family=Luckiest+Guy&family=Oswald:wght@500;700&family=Permanent+Marker&family=Rubik+Spray+Paint&family=Sedgwick+Ave+Display&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        gothic: ['UnifrakturMaguntia', 'serif'],
+                        graffiti: ['Rubik Spray Paint', 'cursive'],
+                        hiphop: ['Luckiest Guy', 'cursive'],
+                        marker: ['Permanent Marker', 'cursive'],
+                        tag: ['Sedgwick Ave Display', 'cursive'],
+                        mono: ['Courier Prime', 'monospace'],
+                    },
+                    colors: {
+                        ruthless: {
+                            black: '#09090b',
+                            dark: '#121215',
+                            card: '#18181c',
+                            border: '#27272a',
+                            gold: '#eab308',
+                            red: '#dc2626',
+                            silver: '#a1a1aa'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Fondo estilo muro urbano oscuro de Compton con textura de ladrillo y vinilo */
+        body {
+            background-color: #09090b;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(234, 179, 8, 0.06), transparent 40%),
+                radial-gradient(circle at 80% 85%, rgba(220, 38, 38, 0.06), transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 22px, 44px 22px;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+
+        .vinyl-pattern {
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Letras estilo Hip-Hop Throw-Up (degradado metálico blanco-plata, contorno negro 3D y borde exterior blanco) */
+        h1, h2, h3, h4, h5,
+        .hiphop-title,
+        .hiphop-heading,
+        .hiphop-heading-sm {
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            display: inline-block;
+            padding: 0.06em 0.14em;
+            background: linear-gradient(180deg, #ffffff 18%, #e4e4e7 55%, #8a8a94 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            paint-order: stroke fill;
+        }
+
+        .hiphop-title {
+            -webkit-text-stroke: 4px #050505;
+            filter:
+                drop-shadow(2px 3px 0px #000000)
+                drop-shadow(1.5px 0px 0px #ffffff)
+                drop-shadow(-1.5px 0px 0px #ffffff)
+                drop-shadow(0px 1.5px 0px #ffffff)
+                drop-shadow(0px -1.5px 0px #ffffff)
+                drop-shadow(0px 5px 8px rgba(0, 0, 0, 0.9));
+        }
+
+        .hiphop-heading {
+            -webkit-text-stroke: 2.6px #050505;
+            filter:
+                drop-shadow(1.5px 2px 0px #000000)
+                drop-shadow(1.2px 0px 0px #ffffff)
+                drop-shadow(-1.2px 0px 0px #ffffff)
+                drop-shadow(0px 1.2px 0px #ffffff)
+                drop-shadow(0px -1.2px 0px #ffffff)
+                drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.85));
+        }
+
+        .hiphop-heading-sm {
+            -webkit-text-stroke: 2px #050505;
+            filter:
+                drop-shadow(1px 1.5px 0px #000000)
+                drop-shadow(1px 0px 0px #ffffff)
+                drop-shadow(-1px 0px 0px #ffffff)
+                drop-shadow(0px 1px 0px #ffffff)
+                drop-shadow(0px -1px 0px #ffffff)
+                drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.8));
+        }
+
+        /* Tarjetas estilo volante callejero / vinilo de los 90 con sombra dura */
+        .street-card {
+            background: linear-gradient(145deg, rgba(24, 24, 28, 0.96), rgba(14, 14, 17, 0.98));
+            border: 2px solid #2e2e34;
+            box-shadow: 5px 5px 0px #000000;
+            position: relative;
+        }
+
+        .street-card-gold {
+            background: linear-gradient(145deg, rgba(24, 24, 28, 0.97), rgba(14, 14, 17, 0.99));
+            border: 2px solid #eab308;
+            box-shadow: 5px 5px 0px #000000, 7px 7px 0px rgba(220, 38, 38, 0.55);
+        }
+
+        /* Botones estilo sticker / stencil de calle */
+        .street-btn {
+            border: 2px solid #000000;
+            box-shadow: 3px 3px 0px #000000;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+        .street-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000000;
+        }
+        .street-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        /* Cinta adhesiva (masking tape) para fotos estilo Polaroid / póster pegado en muro */
+        .tape-frame {
+            position: relative;
+            background-color: #16161a;
+            border: 2px solid #3f3f46;
+            box-shadow: 4px 5px 0px rgba(0, 0, 0, 0.85);
+        }
+        .tape-frame::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 38px;
+            height: 13px;
+            background: rgba(234, 179, 8, 0.72);
+            border-left: 1px dashed rgba(0, 0, 0, 0.45);
+            border-right: 1px dashed rgba(0, 0, 0, 0.45);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .fade-out-screen {
+            opacity: 0;
+            transform: scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-screen {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        /* Efecto de ampliación suave al acercarse a cada foto de la galería */
+        .gallery-photo-card {
+            position: relative;
+            z-index: 1;
+            border: 2px solid #3f3f46;
+            box-shadow: 4px 4px 0px #000000;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .gallery-photo-card:hover {
+            transform: scale(1.06) rotate(-1deg);
+            z-index: 20;
+            border-color: #eab308;
+            box-shadow: 6px 6px 0px #000000, 9px 9px 0px #dc2626;
+        }
+        .gallery-photo-img {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gallery-photo-card:hover .gallery-photo-img {
+            transform: scale(1.04);
+        }
+
+        /* Efecto de tarjeta giratoria 3D para el apartado de Premios */
+        .award-flip-card {
+            perspective: 1200px;
+        }
+        .award-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+        .award-flip-card.flipped .award-flip-inner {
+            transform: rotateY(180deg);
+        }
+        .award-flip-front,
+        .award-flip-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 5px 5px 0px #000000;
+        }
+        .award-flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animaciones flotantes en varias direcciones para las imágenes alrededor de EAZY-E */
+        @keyframes drift-1 {
+            0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
+            33% { transform: translate(28px, -24px) rotate(3deg); }
+            66% { transform: translate(-18px, 18px) rotate(-2deg); }
+        }
+        @keyframes drift-2 {
+            0%, 100% { transform: translate(0px, 0px) rotate(5deg); }
+            33% { transform: translate(-30px, 22px) rotate(-3deg); }
+            66% { transform: translate(20px, -20px) rotate(4deg); }
+        }
+        @keyframes drift-3 {
+            0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+            33% { transform: translate(24px, 26px) rotate(4deg); }
+            66% { transform: translate(-26px, -16px) rotate(-5deg); }
+        }
+        @keyframes drift-4 {
+            0%, 100% { transform: translate(0px, 0px) rotate(4deg); }
+            33% { transform: translate(-22px, -28px) rotate(-4deg); }
+            66% { transform: translate(25px, 16px) rotate(2deg); }
+        }
+        @keyframes drift-5 {
+            0%, 100% { transform: translate(0px, 0px) rotate(-5deg); }
+            50% { transform: translate(32px, -18px) rotate(4deg); }
+        }
+        @keyframes drift-6 {
+            0%, 100% { transform: translate(0px, 0px) rotate(3deg); }
+            50% { transform: translate(-32px, 20px) rotate(-4deg); }
+        }
+        @keyframes drift-7 {
+            0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+            50% { transform: translate(22px, 16px) rotate(3deg); }
+        }
+        @keyframes drift-8 {
+            0%, 100% { transform: translate(0px, 0px) rotate(3deg); }
+            50% { transform: translate(-22px, -16px) rotate(-3deg); }
+        }
+
+        .float-img-1 { animation: drift-1 9s ease-in-out infinite; }
+        .float-img-2 { animation: drift-2 10.5s ease-in-out infinite; }
+        .float-img-3 { animation: drift-3 11s ease-in-out infinite; }
+        .float-img-4 { animation: drift-4 9.5s ease-in-out infinite; }
+        .float-img-5 { animation: drift-5 8.5s ease-in-out infinite; }
+        .float-img-6 { animation: drift-6 10s ease-in-out infinite; }
+        .float-img-7 { animation: drift-7 9.2s ease-in-out infinite; }
+        .float-img-8 { animation: drift-8 10.2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-yellow-500 selection:text-black">
+
+    <!-- Notificación Toast Flotante (Reemplazo seguro de alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-950 border-2 border-yellow-500 text-white px-4 py-2.5 rounded-lg shadow-[4px_4px_0px_#000] flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+            <p id="toast-message" class="font-marker text-xs sm:text-sm tracking-wide text-yellow-400">Mensaje</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         PANTALLA 1: PÁGINA PRINCIPAL ESTILO MURO DE GRAFFITI CON IMÁGENES PEGADAS
+         ===================================================================== -->
+    <section id="landing-page" class="h-screen w-full relative flex items-center justify-center overflow-hidden vinyl-pattern px-4 z-20">
+        
+        <!-- Manchas de aerosol de fondo (Amarillo y Rojo callejero) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] max-w-xl h-64 bg-yellow-500/20 blur-[110px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-[45%] left-[42%] -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-red-600/20 blur-[95px] rounded-full pointer-events-none"></div>
+
+        <!-- Tags de graffiti pintados tenuemente sobre el muro de fondo -->
+        <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none overflow-hidden flex flex-col justify-between p-6 opacity-[0.07]">
+            <span class="font-tag text-6xl sm:text-8xl text-white -rotate-6">COMPTON</span>
+            <span class="font-graffiti text-6xl sm:text-9xl text-yellow-500 self-end rotate-3">RUTHLESS</span>
+            <span class="font-gothic text-5xl sm:text-8xl text-red-500 -rotate-3">Straight Outta 1988</span>
+        </div>
+
+        <!-- CAPA DE IMÁGENES FLOTANDO ALREDEDOR DEL NOMBRE (Cambia las rutas en src="") -->
+        <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+            
+            <!-- IMAGEN 1 (Superior Izquierda) -->
+            <div class="float-img-1 tape-frame absolute top-[7%] left-[6%] sm:top-[9%] sm:left-[12%] w-20 h-24 sm:w-28 sm:h-36 md:w-36 md:h-44 p-1 pb-2.5">
+                <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/eazy1.png1" 
+                     onerror="this.src='https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/eazy1.png'"
+                     alt="Eazy-E Imagen 1" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 2 (Superior Derecha) -->
+            <div class="float-img-2 tape-frame absolute top-[7%] right-[6%] sm:top-[9%] sm:right-[12%] w-20 h-24 sm:w-28 sm:h-36 md:w-36 md:h-44 p-1 pb-2.5">
+                <img src="https://media.gettyimages.com/id/1303064062/pt/foto/new-york-new-york-october-10-rapper-eazy-e-appears-in-a-portrait-taken-on-october-10-1993-in.jpg?s=612x612&w=0&k=20&c=VevdicaG1zMfCRn_QNsvELR_s21RQkdzCVDtj6WZa8Q=" 
+                     onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+2'"
+                     alt="Eazy-E Imagen 2" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 3 (Inferior Izquierda) -->
+            <div class="float-img-3 tape-frame absolute bottom-[8%] left-[7%] sm:bottom-[10%] sm:left-[14%] w-20 h-24 sm:w-28 sm:h-36 md:w-36 md:h-44 p-1 pb-2.5">
+                <img src="https://media.gettyimages.com/id/1303064033/photo/new-york-new-york-october-10-rapper-eazy-e-appears-in-a-portrait-taken-on-october-10-1993-in.jpg?s=612x612&w=0&k=20&c=K8mxkqR6FrzhTXdLX3JMaxBGoL9rO9fAnuLf5WBfl5U=" 
+                     onerror="this.src='https://media.gettyimages.com/id/1303064033/photo/new-york-new-york-october-10-rapper-eazy-e-appears-in-a-portrait-taken-on-october-10-1993-in.jpg?s=612x612&w=0&k=20&c=K8mxkqR6FrzhTXdLX3JMaxBGoL9rO9fAnuLf5WBfl5U='"
+                     alt="Eazy-E Imagen 3" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 4 (Inferior Derecha) -->
+            <div class="float-img-4 tape-frame absolute bottom-[8%] right-[7%] sm:bottom-[10%] sm:right-[14%] w-20 h-24 sm:w-28 sm:h-36 md:w-36 md:h-44 p-1 pb-2.5">
+                <img src="https://media.gettyimages.com/id/1272471340/es/foto/new-york-new-york-march-01-rapper-eazy-e-appears-in-a-portrait-taken-in-union-square-on-march.jpg?s=612x612&w=0&k=20&c=GJbt6_p1yGQtQWkV-REle_vN2H41dyc7eiXGm6TfJJU=" 
+                     onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+4'"
+                     alt="Eazy-E Imagen 4" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 5 (Lateral Izquierda) -->
+            <div class="float-img-5 tape-frame hidden sm:block absolute top-[41%] left-[4%] lg:left-[8%] w-24 h-32 md:w-32 md:h-40 p-1 pb-2.5">
+                <img src="https://media.gettyimages.com/id/1303064040/photo/new-york-new-york-october-10-rapper-eazy-e-appears-in-a-portrait-taken-on-october-10-1993-in.jpg?s=612x612&w=0&k=20&c=SiKHiXmMrOCIgyUR_c7Ceb-awiExgTCqySWBQ12rYfo=" 
+                     onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+5'"
+                     alt="Eazy-E Imagen 5" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 6 (Lateral Derecha) -->
+            <div class="float-img-6 tape-frame hidden sm:block absolute top-[41%] right-[4%] lg:right-[8%] w-24 h-32 md:w-32 md:h-40 p-1 pb-2.5">
+                <img src="https://media.gettyimages.com/id/1362571481/photo/new-york-new-york-june-27-eazy-e-aka-eric-lynn-wright-of-the-rap-group-n-w-a-wears-a.jpg?s=612x612&w=0&k=20&c=lIZpNwDGl9lRgDWDoZ-9RQEltYvmKRd0gvbqPpBNNMs=" 
+                     onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+6'"
+                     alt="Eazy-E Imagen 6" 
+                     class="w-full h-full object-cover contrast-110">
+            </div>
+
+            <!-- IMAGEN 7 (Superior Centro) -->
+            <div class="absolute top-[4%] left-1/2 -translate-x-1/2">
+                <div class="float-img-7 tape-frame w-20 h-24 sm:w-28 sm:h-36 md:w-32 md:h-40 p-1 pb-2.5">
+                    <img src="https://media.gettyimages.com/id/1734339349/photo/los-angeles-ca-rapper-eazy-e-from-n-w-a-is-photographed-for-rolling-stone-magazine-in-1990-in.jpg?s=612x612&w=0&k=20&c=I1ddnAiZ2X7or6k8CB2gX4ejTkm5MvTWgwOejYVMZv8=" 
+                         onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+7'"
+                         alt="Eazy-E Imagen 7" 
+                         class="w-full h-full object-cover contrast-110">
+                </div>
+            </div>
+
+            <!-- IMAGEN 8 (Inferior Centro) -->
+            <div class="absolute bottom-[5%] left-1/2 -translate-x-1/2">
+                <div class="float-img-8 tape-frame w-20 h-24 sm:w-28 sm:h-36 md:w-32 md:h-40 p-1 pb-2.5">
+                    <img src="https://media.gettyimages.com/id/1303064043/photo/new-york-new-york-october-10-rapper-eazy-e-appears-in-a-portrait-taken-on-october-10-1993-in.jpg?s=612x612&w=0&k=20&c=_kd6segxoCwu-hi3SEqishugCVxpvyV1ANrl1lkydpg=" 
+                         onerror="this.src='https://placehold.co/400x500/18181c/ffffff?text=Foto+8'"
+                         alt="Eazy-E Imagen 8" 
+                         class="w-full h-full object-cover contrast-110">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CENTRO DE LA PANTALLA: GRAFFITI PIECE DE EAZY-E Y BOTÓN CALLEJERO -->
+        <main class="relative z-30 flex flex-col items-center justify-center text-center px-6 py-6 rounded-2xl bg-zinc-950/80 backdrop-blur-sm border-2 border-yellow-500/80 shadow-[7px_7px_0px_#000,10px_10px_0px_rgba(220,38,38,0.65)]">
+            <!-- Salpicadura SVG de aerosol decorativa detrás del nombre -->
+            <svg aria-hidden="true" class="absolute -top-6 -left-6 w-16 h-16 text-yellow-500/40 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="18"/>
+                <circle cx="25" cy="30" r="6"/>
+                <circle cx="78" cy="28" r="5"/>
+                <circle cx="22" cy="72" r="4"/>
+                <circle cx="76" cy="74" r="7"/>
+                <path d="M48 68 L52 68 L51 95 C51 97 49 97 49 95 Z"/>
+            </svg>
+
+            <h1 class="hiphop-title text-5xl sm:text-7xl md:text-8xl uppercase -rotate-2">
+                EAZY-E
+            </h1>
+
+            <div class="mt-6">
+                <button id="enter-site-btn" onclick="enterMainSite()" class="street-btn group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-2.5 sm:py-3 bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-base sm:text-lg uppercase tracking-widest rounded-lg cursor-pointer">
+                    <span>Entrar</span>
+                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+
+    </section>
+
+
+    <!-- =====================================================================
+         PANTALLA 2: RESUMEN Y BARRA DE BOTONES ESTILO STREET / MIXTAPE 90s
+         ===================================================================== -->
+    <div id="main-content" class="hidden min-h-screen w-full text-zinc-100 flex flex-col">
+        
+        <!-- Barra Superior con Botones estilo Stickers / Tags -->
+        <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b-2 border-yellow-500 shadow-[0_4px_0px_#000]">
+            <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
+                
+                <!-- Logo Hip-Hop y Regreso a Portada -->
+                <div class="flex items-center justify-between w-full lg:w-auto gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="returnToLanding()" class="street-btn text-[11px] font-marker bg-zinc-900 hover:bg-zinc-800 text-zinc-200 px-2.5 py-1 rounded-md cursor-pointer">
+                            ← Muro
+                        </button>
+                        <button onclick="showSection('resumen')" class="hiphop-heading text-2xl sm:text-3xl uppercase hover:scale-105 transition-transform cursor-pointer">
+                            Eazy-E
+                        </button>
+                    </div>
+
+                    <button onclick="toggleGlobalBeat()" id="nav-beat-btn" class="street-btn lg:hidden px-2.5 py-1 rounded-md bg-zinc-900 text-yellow-400 font-marker text-[11px] uppercase flex items-center gap-1.5 cursor-pointer">
+                        <span id="nav-beat-dot-mobile" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                        <span>Beat</span>
+                    </button>
+                </div>
+
+                <!-- Barra de Botones: Resumen, Historia, Música, Carrera Musical, Premios, Datos Curiosos y Galería -->
+                <nav aria-label="Secciones principales" class="flex flex-wrap items-center justify-center gap-1.5 w-full lg:w-auto">
+                    <button onclick="showSection('resumen')" id="btn-resumen" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-yellow-400 text-black cursor-pointer">
+                        Resumen
+                    </button>
+                    <button onclick="showSection('historia')" id="btn-historia" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Historia
+                    </button>
+                    <button onclick="showSection('musica')" id="btn-musica" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Música
+                    </button>
+                    <button onclick="showSection('carrera')" id="btn-carrera" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Carrera Musical
+                    </button>
+                    <button onclick="showSection('premios')" id="btn-premios" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Premios
+                    </button>
+                    <button onclick="showSection('datos')" id="btn-datos" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Datos Curiosos
+                    </button>
+                    <button onclick="showSection('galeria')" id="btn-galeria" class="nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer">
+                        Galería
+                    </button>
+                </nav>
+
+                <!-- Botón Beat en Desktop -->
+                <button onclick="toggleGlobalBeat()" class="street-btn hidden lg:flex px-3 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-yellow-400 font-marker text-[11px] uppercase tracking-wider items-center gap-1.5 cursor-pointer">
+                    <span id="nav-beat-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                    <span id="nav-beat-text">Beat West Coast</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenedor de Vistas -->
+        <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7">
+
+            <!-- =============================================================
+                 VISTA 0: PÁGINA MUY RESUMIDA (VISTA INICIAL AL ENTRAR)
+                 ============================================================= -->
+            <section id="view-resumen" class="page-section space-y-5">
+                
+                <!-- Tarjeta de Resumen Principal + Foto -->
+                <div class="street-card-gold rounded-xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-center">
+                    <!-- Foto Principal (Reemplaza src="" con tu foto favorita) -->
+                    <div class="md:col-span-3 max-w-[180px] sm:max-w-[200px] md:max-w-none mx-auto w-full">
+                        <div class="tape-frame aspect-square p-1.5 bg-zinc-950 -rotate-1">
+                            <img src="https://wallpapers.com/images/thumbnail/eazy-e-undefined-x-undefined-wallpaper-iewxaolvs7a4t964.jpg" 
+                                 onerror="this.src='https://placehold.co/500x500/18181c/ffffff?text=Eazy-E'"
+                                 alt="Eazy-E Retrato" 
+                                 class="w-full h-full object-cover contrast-110">
+                        </div>
+                    </div>
+
+                    <!-- Texto Muy Resumido -->
+                    <div class="md:col-span-9 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-red-600 text-white border border-black font-marker text-[11px] uppercase tracking-wider shadow-[2px_2px_0px_#000]">
+                                Compton, CA • 1964 – 1995
+                            </span>
+                            <span class="px-2 py-0.5 bg-white text-black border border-black font-mono font-bold text-[10px] uppercase">
+                                PARENTAL ADVISORY • ORIGINAL WEST COAST
+                            </span>
+                        </div>
+                        <h1 class="hiphop-title text-2xl sm:text-4xl uppercase">
+                            Eazy-E "El Padrino del Gangsta Rap"
+                        </h1>
+                        <p class="text-zinc-200 text-xs sm:text-sm leading-relaxed">
+                            <strong>Eric Lynn Wright</strong> fue un rapero, productor y empresario estadounidense. Fundó <strong>Ruthless Records</strong> y cofundó el legendario grupo <strong>N.W.A</strong>, revolucionando el hip-hop mundial con su voz aguda inconfundible, su estilo callejero de Compton y letras sin censura.
+                        </p>
+                        <div class="grid grid-cols-3 gap-2.5 pt-1">
+                            <div class="bg-zinc-950 border-2 border-zinc-800 p-2 rounded-lg text-center shadow-[3px_3px_0px_#000]">
+                                <span class="text-[10px] font-mono text-zinc-400 uppercase block">Sello</span>
+                                <span class="font-marker text-yellow-400 text-xs">Ruthless Records</span>
+                            </div>
+                            <div class="bg-zinc-950 border-2 border-zinc-800 p-2 rounded-lg text-center shadow-[3px_3px_0px_#000]">
+                                <span class="text-[10px] font-mono text-zinc-400 uppercase block">Grupo</span>
+                                <span class="font-marker text-white text-xs">N.W.A</span>
+                            </div>
+                            <div class="bg-zinc-950 border-2 border-zinc-800 p-2 rounded-lg text-center shadow-[3px_3px_0px_#000]">
+                                <span class="text-[10px] font-mono text-zinc-400 uppercase block">Éxito Clave</span>
+                                <span class="font-marker text-red-500 text-xs">Boyz-n-the-Hood</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galería Rápida de Fotos + Canciones Más Famosas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    
+                    <!-- Mini Galería de Fotos (Puedes cambiar src="" por tus fotos) -->
+                    <div class="lg:col-span-6 street-card rounded-xl p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                            <h2 class="hiphop-heading text-lg sm:text-xl uppercase">Muro Rápido</h2>
+                            <button onclick="showSection('galeria')" class="text-[11px] font-mono text-yellow-400 hover:underline font-bold cursor-pointer">Ver galería completa →</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div class="tape-frame aspect-[3/4] p-1 bg-zinc-950 -rotate-1">
+                                <img src="https://media.gettyimages.com/id/1317633420/photo/new-york-new-york-march-01-rapper-eazy-e-appears-in-a-portrait-taken-on-march-1-1990-in-new.jpg?s=612x612&w=0&k=20&c=ldU3cvMip7DzTnKhdYrQe-sjybtr2fAkItgRKrdrKeU=" 
+                                     onerror="this.src='https://placehold.co/300x400/18181c/ffffff?text=Foto+1'"
+                                     alt="Eazy-E Foto 1" class="w-full h-full object-cover">
+                            </div>
+                            <div class="tape-frame aspect-[3/4] p-1 bg-zinc-950 rotate-1">
+                                <img src="https://media.gettyimages.com/id/1303064076/photo/new-york-new-york-october-10-rapper-eazy-e-smokes-a-blunt-when-he-appears-in-a-portrait-taken.jpg?s=612x612&w=0&k=20&c=gLknWLwcbicJqZQ_p8rVDUs1nB6mwrS91F4n2sNP75U=" 
+                                     onerror="this.src='https://placehold.co/300x400/18181c/ffffff?text=Foto+2'"
+                                     alt="Eazy-E Foto 2" class="w-full h-full object-cover">
+                            </div>
+                            <div class="tape-frame aspect-[3/4] p-1 bg-zinc-950 -rotate-1">
+                                <img src="https://media.gettyimages.com/id/1734339443/photo/los-angeles-ca-rapper-eazy-e-from-n-w-a-is-photographed-for-rolling-stone-magazine-in-1990-in.jpg?s=612x612&w=0&k=20&c=jmcjgCsoSlPBYMM3CNPLt-ulZHmSsj8Xunp9bFm7mxA=" 
+                                     onerror="this.src='https://placehold.co/300x400/18181c/ffffff?text=Foto+3'"
+                                     alt="Eazy-E Foto 3" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canciones Más Famosas (Con reproducción de ritmo) -->
+                    <div class="lg:col-span-6 street-card rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                            <h2 class="hiphop-heading text-lg sm:text-xl uppercase">Tracks Clásicos</h2>
+                            <button onclick="stopWestCoastBeat()" class="text-[11px] font-mono text-zinc-400 hover:text-white underline cursor-pointer">Detener audio</button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-zinc-950 border-2 border-zinc-800 px-3 py-2 rounded-lg">
+                                <div>
+                                    <p class="font-bold text-white text-xs sm:text-sm">1. Boyz-n-the-Hood (1987)</p>
+                                    <p class="text-[11px] font-mono text-zinc-400">Eazy-Duz-It</p>
+                                </div>
+                                <button onclick="playWestCoastBeat('Boyz-n-the-Hood', 94)" class="street-btn px-2.5 py-1 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                                    ▶ Beat
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-zinc-950 border-2 border-zinc-800 px-3 py-2 rounded-lg">
+                                <div>
+                                    <p class="font-bold text-white text-xs sm:text-sm">2. Real Muthaphuckkin G's (1993)</p>
+                                    <p class="text-[11px] font-mono text-zinc-400">It's On (Dr. Dre) 187um Killa</p>
+                                </div>
+                                <button onclick="playWestCoastBeat('Real Muthaphuckkin Gs', 92)" class="street-btn px-2.5 py-1 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                                    ▶ Beat
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-zinc-950 border-2 border-zinc-800 px-3 py-2 rounded-lg">
+                                <div>
+                                    <p class="font-bold text-white text-xs sm:text-sm">3. Straight Outta Compton (1988)</p>
+                                    <p class="text-[11px] font-mono text-zinc-400">Con N.W.A</p>
+                                </div>
+                                <button onclick="playWestCoastBeat('Straight Outta Compton', 102)" class="street-btn px-2.5 py-1 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                                    ▶ Beat
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-zinc-950 border-2 border-zinc-800 px-3 py-2 rounded-lg">
+                                <div>
+                                    <p class="font-bold text-white text-xs sm:text-sm">4. We Want Eazy (1988)</p>
+                                    <p class="text-[11px] font-mono text-zinc-400">Eazy-Duz-It</p>
+                                </div>
+                                <button onclick="playWestCoastBeat('We Want Eazy', 98)" class="street-btn px-2.5 py-1 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                                    ▶ Beat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesos Directos a las Secciones -->
+                <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+                    <button onclick="showSection('historia')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#01</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Historia →</span>
+                    </button>
+                    <button onclick="showSection('musica')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#02</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Música →</span>
+                    </button>
+                    <button onclick="showSection('carrera')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#03</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Carrera →</span>
+                    </button>
+                    <button onclick="showSection('premios')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#04</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Premios →</span>
+                    </button>
+                    <button onclick="showSection('datos')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#05</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Curiosidades →</span>
+                    </button>
+                    <button onclick="showSection('galeria')" class="street-btn p-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-left cursor-pointer">
+                        <span class="text-red-500 font-marker text-[11px] uppercase block">#06</span>
+                        <span class="font-marker text-sm sm:text-base text-white uppercase">Galería →</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 1: HISTORIA (LÍNEA DEL TIEMPO INTERACTIVA)
+                 ============================================================= -->
+            <section id="view-historia" class="page-section hidden space-y-5">
+                <div class="border-b-2 border-zinc-800 pb-3 flex flex-col items-start">
+                    <span class="text-red-500 font-marker text-xs uppercase tracking-widest">Crónicas de Compton</span>
+                    <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Historia de Eazy-E</h2>
+                </div>
+
+                <!-- Contexto Biográfico Inicial -->
+                <div class="street-card rounded-xl p-4 sm:p-6 space-y-2.5">
+                    <div class="flex items-center gap-2 text-yellow-400 font-marker text-xs uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        <span>Orígenes y Visión Empresarial</span>
+                    </div>
+                    <p class="text-zinc-200 text-xs sm:text-sm leading-relaxed">
+                        Nacido en una familia de clase trabajadora en Compton, California, hijo de Richard y Kathie Wright, abandonó la escuela secundaria en décimo grado —aunque más tarde obtuvo su diploma de equivalencia (GED)— y comenzó a vender drogas en las calles para subsistir. A diferencia de otros referentes del género, no inició su carrera como compositor ni productor; gran parte de sus rimas fueron escritas por Ice Cube y MC Ren, mientras que Dr. Dre se encargó de la producción musical. Sin embargo, su carisma, autenticidad callejera y visión financiera lo convirtieron en la figura central que financió y proyectó el sonido de la Costa Oeste hacia el público masivo.
+                    </p>
+                </div>
+
+                <!-- LÍNEA DEL TIEMPO INTERACTIVA -->
+                <div class="street-card rounded-xl p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-zinc-800 pb-3">
+                        <div class="flex flex-col items-start">
+                            <span class="text-yellow-400 font-marker text-xs uppercase tracking-widest">Explora cada etapa</span>
+                            <h3 class="hiphop-heading text-xl sm:text-2xl uppercase mt-0.5">Trayectoria y momentos clave</h3>
+                        </div>
+
+                        <!-- Controles Anterior / Siguiente -->
+                        <div class="flex items-center gap-2 self-start sm:self-auto">
+                            <button id="timeline-prev-btn" onclick="changeTimelineStep(-1)" class="street-btn px-3 py-1.5 rounded-md bg-zinc-950 hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none font-marker text-[11px] uppercase text-zinc-200 cursor-pointer">
+                                ← Anterior
+                            </button>
+                            <button id="timeline-next-btn" onclick="changeTimelineStep(1)" class="street-btn px-3 py-1.5 rounded-md bg-yellow-400 hover:bg-red-600 disabled:opacity-40 disabled:pointer-events-none text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra Interactiva de Hitos (Nodos seleccionables) -->
+                    <div class="relative pt-1 pb-2">
+                        <div class="hidden md:block absolute top-5 left-8 right-8 h-1 bg-zinc-800 rounded-full">
+                            <div id="timeline-progress-bar" class="h-full bg-gradient-to-r from-yellow-400 to-red-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+
+                        <div id="timeline-nodes-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2 relative z-10">
+                            <!-- Generado dinámicamente por renderTimeline() -->
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Detallada del Hito Seleccionado -->
+                    <div id="timeline-spotlight" class="bg-zinc-950 border-2 border-yellow-500 rounded-xl p-4 sm:p-5 shadow-[4px_4px_0px_#000] transition-all duration-300 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="spotlight-date" class="px-2.5 py-0.5 bg-red-600 border border-black text-white font-marker text-xs uppercase tracking-wider shadow-[2px_2px_0px_#000]">
+                                7 de septiembre de 1964
+                            </span>
+                            <span id="spotlight-counter" class="text-[11px] font-mono text-yellow-400 font-bold">
+                                Hito 1 de 5
+                            </span>
+                        </div>
+
+                        <h4 id="spotlight-title" class="hiphop-heading text-xl sm:text-2xl uppercase">
+                            Nacimiento en Compton
+                        </h4>
+
+                        <p id="spotlight-text" class="text-zinc-200 text-xs sm:text-sm leading-relaxed">
+                            Eric Lynn Wright nace en Compton, California, entorno marcado por las tensiones sociales y la actividad de pandillas que posteriormente inspiraría la temática de su música.
+                        </p>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5 border-t border-zinc-800">
+                            <div id="spotlight-tags" class="flex flex-wrap gap-1.5"></div>
+                            <button id="spotlight-beat-btn" class="street-btn hidden px-3 py-1.5 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase tracking-wide cursor-pointer">
+                                ▶ Escuchar ritmo de esta etapa
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vista Cronológica Completa (Sincronizada al hacer clic) -->
+                    <div class="pt-1">
+                        <p class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider font-bold mb-3">Vista cronológica completa (haz clic en cualquier etapa):</p>
+                        <div id="timeline-vertical-list" class="relative border-l-2 border-yellow-500/40 ml-2.5 space-y-2.5">
+                            <!-- Generado dinámicamente por renderTimeline() -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legado y Trabajos Póstumos -->
+                <div class="street-card-gold rounded-xl p-4 sm:p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-yellow-400 font-marker text-xs uppercase tracking-wider">
+                        <span>Legado en la Industria Musical</span>
+                    </div>
+                    <p class="text-zinc-200 text-xs sm:text-sm leading-relaxed">
+                        Su modelo de propiedad independiente sobre las grabaciones maestras sentó un precedente para toda una generación de artistas y empresarios del hip hop. Tras su muerte, se publicaron trabajos póstumos como <em>Str8 off tha Streetz of Muthaphukkin Compton</em> (1996), consolidando su lugar como una de las figuras más influyentes en la historia de la música urbana.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 2: MÚSICA (ESTILO VINILO & CASETE DE LOS 90)
+                 ============================================================= -->
+            <section id="view-musica" class="page-section hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-zinc-800 pb-3 gap-2">
+                    <div class="flex flex-col items-start">
+                        <span class="text-red-500 font-marker text-xs uppercase tracking-widest">Discografía & Ritmos G-Funk</span>
+                        <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Música de Eazy-E</h2>
+                    </div>
+                    <button onclick="stopWestCoastBeat()" class="street-btn px-3 py-1.5 rounded-md bg-zinc-900 hover:bg-red-600 font-marker text-[11px] uppercase text-zinc-200 hover:text-white self-start cursor-pointer">
+                        Detener Sintetizador
+                    </button>
+                </div>
+
+                <!-- Consola de Audio estilo Tornamesa -->
+                <div class="street-card-gold rounded-xl p-3.5 flex items-center gap-3.5">
+                    <div id="vinyl-spinner" class="w-11 h-11 rounded-full bg-zinc-950 border-4 border-zinc-700 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,0,0,0.9)]">
+                        <div class="w-3.5 h-3.5 rounded-full bg-yellow-400 border border-black"></div>
+                    </div>
+                    <div>
+                        <h3 id="now-playing-title" class="hiphop-heading-sm text-base sm:text-lg uppercase">Selecciona una canción o álbum</h3>
+                        <p id="now-playing-bpm" class="text-[11px] font-mono text-yellow-400">Sintetizador West Coast listo</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="street-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex flex-col items-start">
+                            <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-mono text-[10px] font-bold">1988 • ÁLBUM SOLISTA</span>
+                            <h3 class="hiphop-heading text-lg uppercase mt-1.5">Eazy-Duz-It</h3>
+                            <p class="text-xs text-zinc-300 mt-1.5">Debut doble platino con <em>"We Want Eazy"</em>, <em>"Eazy-Er Said Than Dunn"</em> y <em>"Boyz-n-the-Hood"</em>.</p>
+                        </div>
+                        <button onclick="playWestCoastBeat('Eazy-Duz-It (96 BPM)', 96)" class="street-btn w-full py-2 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                            ▶ Escuchar Beat
+                        </button>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex flex-col items-start">
+                            <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-mono text-[10px] font-bold">1988 • CON N.W.A</span>
+                            <h3 class="hiphop-heading text-lg uppercase mt-1.5">Straight Outta Compton</h3>
+                            <p class="text-xs text-zinc-300 mt-1.5">Álbum histórico triple platino que definió el sonido crudo de la costa oeste.</p>
+                        </div>
+                        <button onclick="playWestCoastBeat('Straight Outta Compton (102 BPM)', 102)" class="street-btn w-full py-2 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                            ▶ Escuchar Beat
+                        </button>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex flex-col items-start">
+                            <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-mono text-[10px] font-bold">1993 • EP SOLISTA</span>
+                            <h3 class="hiphop-heading text-lg uppercase mt-1.5">It's On 187um Killa</h3>
+                            <p class="text-xs text-zinc-300 mt-1.5">Incluye el himno G-Funk <em>"Real Muthaphuckkin G's"</em> y <em>"Any Last Werdz"</em>.</p>
+                        </div>
+                        <button onclick="playWestCoastBeat('Real Muthaphuckkin Gs (92 BPM)', 92)" class="street-btn w-full py-2 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                            ▶ Escuchar Beat
+                        </button>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+                        <div class="flex flex-col items-start">
+                            <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-mono text-[10px] font-bold">1996 • PÓSTUMO</span>
+                            <h3 class="hiphop-heading text-lg uppercase mt-1.5">Str8 off tha Streetz</h3>
+                            <p class="text-xs text-zinc-300 mt-1.5">Lanzado tras su partida con temas como <em>"Just tah Let U Know"</em>.</p>
+                        </div>
+                        <button onclick="playWestCoastBeat('Str8 Off Tha Streetz (88 BPM)', 88)" class="street-btn w-full py-2 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                            ▶ Escuchar Beat
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 3: CARRERA MUSICAL
+                 ============================================================= -->
+            <section id="view-carrera" class="page-section hidden space-y-5">
+                <div class="border-b-2 border-zinc-800 pb-3 flex flex-col items-start">
+                    <span class="text-red-500 font-marker text-xs uppercase tracking-widest">Trayectoria & Negocios</span>
+                    <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Carrera Musical</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="street-card rounded-xl p-4 sm:p-5 space-y-2 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-yellow-400 text-black font-mono text-[10px] font-bold uppercase">Ruthless Records CEO</span>
+                        <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Empresario Pionero del Hip-Hop</h3>
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            Antes de ser estrella en el micrófono, Eazy-E fue el cerebro financiero detrás de <strong>Ruthless Records</strong>. Demostró que un artista independiente podía ser dueño de sus propios másters y distribuir millones de copias sin ceder el control creativo a las grandes disqueras.
+                        </p>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 sm:p-5 space-y-2 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-mono text-[10px] font-bold uppercase">Cazatalentos West Coast</span>
+                        <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Descubridor de Grandes Talentos</h3>
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            A lo largo de su carrera impulsó las carreras de <strong>Dr. Dre</strong>, <strong>Ice Cube</strong>, <strong>MC Ren</strong>, <strong>The D.O.C.</strong>, <strong>Above the Law</strong>, <strong>J.J. Fad</strong> y al exitoso grupo <strong>Bone Thugs-N-Harmony</strong>, consolidando el sonido de la costa oeste en todo el planeta.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 4: PREMIOS Y RECONOCIMIENTOS (TARJETAS GIRATORIAS CON FOTO)
+                 ============================================================= -->
+            <section id="view-premios" class="page-section hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-zinc-800 pb-3 gap-1.5">
+                    <div class="flex flex-col items-start">
+                        <span class="text-red-500 font-marker text-xs uppercase tracking-widest">Logros & Honores</span>
+                        <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Premios y Reconocimientos</h2>
+                    </div>
+                    <p class="text-[11px] font-mono text-zinc-400">Toca cualquier imagen para darle la vuelta y ver su contexto</p>
+                </div>
+
+                <!-- Cuadrícula de Tarjetas Giratorias (Cambia los enlaces en src="" por tus fotos) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-1">
+
+                    <!-- PREMIO 1: Salón de la Fama del Rock and Roll -->
+                    <div onclick="toggleAwardCard(this)" class="award-flip-card h-56 sm:h-64 cursor-pointer select-none group">
+                        <div class="award-flip-inner">
+                            <!-- FRENTE: Imagen del premio -->
+                            <div class="award-flip-front bg-zinc-900 border-2 border-zinc-700 group-hover:border-yellow-400 transition-colors">
+                                <img src="https://media.gettyimages.com/id/934457264/es/foto/gary-in-rapper-eazy-e-from-n-w-a-performs-during-the-straight-outta-compton-tour-at-the-genesis.jpg?s=612x612&w=0&k=20&c=cWMykLvpd2QBCtp0fgsArP8xJ7Agw6PxKZ6FrGlOAF0="
+                                     onerror="this.src='https://placehold.co/700x550/18181c/ffffff?text=Premio+1'"
+                                     alt="Salón de la Fama del Rock and Roll 2016"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent flex flex-col justify-end items-start p-4">
+                                    <div class="w-full flex items-center justify-between gap-2 mb-1">
+                                        <span class="px-2 py-0.5 bg-yellow-400 text-black border border-black font-marker text-[11px] uppercase">2016 • Póstumo</span>
+                                        <span class="text-[11px] font-mono text-yellow-400 font-bold bg-black/80 px-2 py-0.5 rounded border border-yellow-500/40">↻ Voltear</span>
+                                    </div>
+                                    <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Salón de la Fama del Rock and Roll</h3>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Contexto de la imagen y del premio -->
+                            <div class="award-flip-back bg-zinc-950 border-2 border-yellow-400 p-4 sm:p-5 flex flex-col justify-between">
+                                <div class="space-y-2 overflow-y-auto pr-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-yellow-400 font-marker text-[11px] uppercase tracking-wider">Contexto del Premio</span>
+                                        <span class="text-[11px] font-mono text-zinc-400">Abril 2016 • Nueva York</span>
+                                    </div>
+                                    <h3 class="hiphop-heading-sm text-base sm:text-lg uppercase">Salón de la Fama del Rock and Roll</h3>
+                                    <p class="text-zinc-300 text-xs leading-relaxed">
+                                        En la ceremonia celebrada en el Barclays Center de Brooklyn, Eazy-E fue inducido póstumamente junto a los integrantes originales de <strong>N.W.A</strong>. La imagen conmemora el galardón recibido por su familia y compañeros, reconociendo cómo su visión independiente y sus crónicas de Compton cambiaron para siempre la historia de la música moderna.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] font-mono text-yellow-400 font-bold">
+                                    <span>Categoría: Intérpretes Históricos</span>
+                                    <span>↺ Ver foto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PREMIO 2: Múltiples Discos de Platino (RIAA) -->
+                    <div onclick="toggleAwardCard(this)" class="award-flip-card h-56 sm:h-64 cursor-pointer select-none group">
+                        <div class="award-flip-inner">
+                            <!-- FRENTE: Imagen del premio -->
+                            <div class="award-flip-front bg-zinc-900 border-2 border-zinc-700 group-hover:border-yellow-400 transition-colors">
+                                <img src="https://musicgoldmine.com/cdn/shop/files/10-000-maniacs-in-my-tribe-riaa-platinum-album-award-000-maniacs-10-10000-10k-80s-music-goldmine-musicgoldmine-920_grande.jpg?v=1744612225"
+                                     onerror="this.src='https://placehold.co/700x550/18181c/ffffff?text=Premio+2'"
+                                     alt="Discos de Platino RIAA Eazy-E"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent flex flex-col justify-end items-start p-4">
+                                    <div class="w-full flex items-center justify-between gap-2 mb-1">
+                                        <span class="px-2 py-0.5 bg-yellow-400 text-black border border-black font-marker text-[11px] uppercase">1989 – 1994 • RIAA</span>
+                                        <span class="text-[11px] font-mono text-yellow-400 font-bold bg-black/80 px-2 py-0.5 rounded border border-yellow-500/40">↻ Voltear</span>
+                                    </div>
+                                    <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Múltiples Discos de Platino</h3>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Contexto de la imagen y del premio -->
+                            <div class="award-flip-back bg-zinc-950 border-2 border-yellow-400 p-4 sm:p-5 flex flex-col justify-between">
+                                <div class="space-y-2 overflow-y-auto pr-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-yellow-400 font-marker text-[11px] uppercase tracking-wider">Contexto del Premio</span>
+                                        <span class="text-[11px] font-mono text-zinc-400">Ruthless Records</span>
+                                    </div>
+                                    <h3 class="hiphop-heading-sm text-base sm:text-lg uppercase">Certificaciones Multi-Platino</h3>
+                                    <p class="text-zinc-300 text-xs leading-relaxed">
+                                        Las placas conmemorativas de la RIAA reflejan un hito sin precedentes para un sello independiente: superar millones de copias vendidas sin difusión en radio comercial ni televisión. Destacan el <strong>Triple Platino</strong> por <em>Straight Outta Compton</em> y el <strong>Doble Platino</strong> tanto por <em>Eazy-Duz-It</em> como por el EP <em>It's On (Dr. Dre) 187um Killa</em>.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] font-mono text-yellow-400 font-bold">
+                                    <span>+7 Millones de copias certificadas</span>
+                                    <span>↺ Ver foto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PREMIO 3: Número 1 en Billboard 200 -->
+                    <div onclick="toggleAwardCard(this)" class="award-flip-card h-56 sm:h-64 cursor-pointer select-none group">
+                        <div class="award-flip-inner">
+                            <!-- FRENTE: Imagen del premio -->
+                            <div class="award-flip-front bg-zinc-900 border-2 border-zinc-700 group-hover:border-yellow-400 transition-colors">
+                                <img src="https://i.scdn.co/image/ab67616d00001e0274bdcb13ad3968879ad6b8d7"
+                                     onerror="this.src='https://placehold.co/700x550/18181c/ffffff?text=Premio+3'"
+                                     alt="Número 1 en Billboard 200"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent flex flex-col justify-end items-start p-4">
+                                    <div class="w-full flex items-center justify-between gap-2 mb-1">
+                                        <span class="px-2 py-0.5 bg-yellow-400 text-black border border-black font-marker text-[11px] uppercase">Junio 1991 • Récord</span>
+                                        <span class="text-[11px] font-mono text-yellow-400 font-bold bg-black/80 px-2 py-0.5 rounded border border-yellow-500/40">↻ Voltear</span>
+                                    </div>
+                                    <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Número 1 en Billboard 200</h3>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Contexto de la imagen y del premio -->
+                            <div class="award-flip-back bg-zinc-950 border-2 border-yellow-400 p-4 sm:p-5 flex flex-col justify-between">
+                                <div class="space-y-2 overflow-y-auto pr-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-yellow-400 font-marker text-[11px] uppercase tracking-wider">Contexto del Logro</span>
+                                        <span class="text-[11px] font-mono text-zinc-400">Billboard Chart • EE. UU.</span>
+                                    </div>
+                                    <h3 class="hiphop-heading-sm text-base sm:text-lg uppercase">Cima del Billboard 200</h3>
+                                    <p class="text-zinc-300 text-xs leading-relaxed">
+                                        En su segunda semana de lanzamiento en junio de 1991, el álbum <em>Efil4zaggin</em> —producido bajo la dirección ejecutiva de Eazy-E— alcanzó el <strong>puesto #1 de la lista general Billboard 200</strong>. Fue la primera vez en la historia que un álbum de gangsta rap lideraba el mercado musical estadounidense por encima del pop y el rock.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] font-mono text-yellow-400 font-bold">
+                                    <span>Pionero en listas nacionales</span>
+                                    <span>↺ Ver foto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PREMIO 4: Día Oficial de Eazy-E en Compton -->
+                    <div onclick="toggleAwardCard(this)" class="award-flip-card h-56 sm:h-64 cursor-pointer select-none group">
+                        <div class="award-flip-inner">
+                            <!-- FRENTE: Imagen del premio -->
+                            <div class="award-flip-front bg-zinc-900 border-2 border-zinc-700 group-hover:border-yellow-400 transition-colors">
+                                <img src="https://media.gettyimages.com/id/1272470963/pt/foto/new-york-new-york-march-01-rapper-eazy-e-appears-in-a-portrait-taken-in-union-square-on-march.jpg?s=612x612&w=0&k=20&c=r2hYAbgCF7VlXYAgD5XBtfKdlf5RQY-2zWp6iluEH0s="
+                                     onerror="this.src='https://placehold.co/700x550/18181c/ffffff?text=Premio+4'"
+                                     alt="Día Oficial de Eazy-E en Compton"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent flex flex-col justify-end items-start p-4">
+                                    <div class="w-full flex items-center justify-between gap-2 mb-1">
+                                        <span class="px-2 py-0.5 bg-yellow-400 text-black border border-black font-marker text-[11px] uppercase">7 de Abril • Compton</span>
+                                        <span class="text-[11px] font-mono text-yellow-400 font-bold bg-black/80 px-2 py-0.5 rounded border border-yellow-500/40">↻ Voltear</span>
+                                    </div>
+                                    <h3 class="hiphop-heading text-lg sm:text-xl uppercase">Día Oficial de Eazy-E en Compton</h3>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Contexto de la imagen y del premio -->
+                            <div class="award-flip-back bg-zinc-950 border-2 border-yellow-400 p-4 sm:p-5 flex flex-col justify-between">
+                                <div class="space-y-2 overflow-y-auto pr-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-yellow-400 font-marker text-[11px] uppercase tracking-wider">Contexto del Homenaje</span>
+                                        <span class="text-[11px] font-mono text-zinc-400">Compton, California</span>
+                                    </div>
+                                    <h3 class="hiphop-heading-sm text-base sm:text-lg uppercase">Reconocimiento Cívico de Compton</h3>
+                                    <p class="text-zinc-300 text-xs leading-relaxed">
+                                        El ayuntamiento de <strong>Compton, California</strong> proclamó oficialmente el <strong>7 de abril como el "Día de Eazy-E"</strong>. Este reconocimiento honra su orgullo por su ciudad natal, sus donaciones comunitarias y el haber convertido el nombre de Compton en un referente cultural reconocido en todo el mundo.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] font-mono text-yellow-400 font-bold">
+                                    <span>Hijo Predilecto de Compton</span>
+                                    <span>↺ Ver foto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 5: DATOS CURIOSOS
+                 ============================================================= -->
+            <section id="view-datos" class="page-section hidden space-y-5">
+                <div class="border-b-2 border-zinc-800 pb-3 flex flex-col items-start">
+                    <span class="text-red-500 font-marker text-xs uppercase tracking-widest">¿Sabías Qué?</span>
+                    <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Datos Curiosos de Eazy-E</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="street-card rounded-xl p-4 sm:p-5 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-marker text-xs uppercase">Dato #01</span>
+                        <h3 class="hiphop-heading text-base sm:text-lg uppercase mt-1.5">Grabó su primer éxito por accidente</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+                            Eazy-E no quería ser rapero. Escribieron <em>"Boyz-n-the-Hood"</em> para otro grupo llamado HBO, pero cuando ellos rechazaron la canción, Dr. Dre convenció a Eazy de grabarla él mismo línea por línea.
+                        </p>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 sm:p-5 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-marker text-xs uppercase">Dato #02</span>
+                        <h3 class="hiphop-heading text-base sm:text-lg uppercase mt-1.5">Firmó a Bone Thugs-N-Harmony por teléfono</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+                            Los integrantes viajaron en autobús desde Cleveland hasta Los Ángeles buscando a Eazy-E. Al lograr contactarlo por teléfono, rapearon a capela en la llamada y Eazy los firmó de inmediato.
+                        </p>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 sm:p-5 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-marker text-xs uppercase">Dato #03</span>
+                        <h3 class="hiphop-heading text-base sm:text-lg uppercase mt-1.5">Enmarcó la carta de advertencia del FBI</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+                            Cuando el FBI envió una carta oficial a Ruthless Records quejándose por <em>"Fuck tha Police"</em>, Eazy-E la enmarcó en su oficina y la usó para promocionar el disco por todo el país.
+                        </p>
+                    </div>
+
+                    <div class="street-card rounded-xl p-4 sm:p-5 flex flex-col items-start">
+                        <span class="inline-block px-2 py-0.5 bg-red-600 text-white font-marker text-xs uppercase">Dato #04</span>
+                        <h3 class="hiphop-heading text-base sm:text-lg uppercase mt-1.5">Su estilo visual se volvió un ícono mundial</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+                            Su gorra negra de los Chicago White Sox o de Compton, sus gafas oscuras Locs, su cabello Jheri curl y los autos Lowrider se convirtieron en la estética definitiva del hip-hop californiano.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================
+                 VISTA 6: GALERÍA DE FOTOS (SE AGRANDAN AL ACERCARSE)
+                 ============================================================= -->
+            <section id="view-galeria" class="page-section hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-zinc-800 pb-3 gap-1.5">
+                    <div class="flex flex-col items-start">
+                        <span class="text-red-500 font-marker text-xs uppercase tracking-widest">Archivo Visual Callejero</span>
+                        <h2 class="hiphop-title text-2xl sm:text-4xl uppercase mt-0.5">Galería de Eazy-E</h2>
+                    </div>
+                    <p class="text-[11px] font-mono text-zinc-400">Acércate a cualquier foto para ampliarla</p>
+                </div>
+
+                <!-- Cuadrícula de Fotos (Puedes reemplazar las URLs en src="" por tus propias fotos) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 py-1">
+                    
+                    <!-- GALERÍA FOTO 1 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://external-preview.redd.it/compton-will-honor-rap-legend-eazy-e-with-a-street-in-his-v0-xDqXgrjG9Qin_5ih-JrMP6ExYl28ioX2eHQBRVGGAyI.jpg?width=640&crop=smart&auto=webp&s=9cc8d0a059900464364d58900641ddc69766c535" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+1'"
+                                 alt="Eazy-E en Compton" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Compton • 1988</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">El Estilo Clásico de la Costa Oeste</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 2 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://i.ebayimg.com/images/g/qBMAAeSw-99pyxJI/s-l500.jpg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+2'"
+                                 alt="Eazy-E Ruthless Records" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Fundador • 1987</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Al Mando de Ruthless Records</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 3 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://wallpapers.com/images/hd/eazy-e-undefined-x-undefined-wallpaper-96yre0hoq6391j1j.jpg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+3'"
+                                 alt="Eazy-E con N.W.A" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">N.W.A • 1989</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Gira Straight Outta Compton</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 4 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://preview.redd.it/m9xvh62b08wg1.jpg?width=140&height=139&auto=webp&s=6bc00e876e03a43cfa88cb698c254896bbf13efd" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+4'"
+                                 alt="Eazy-E en el estudio" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Grabación • 1990</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Sesiones en el Estudio</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 5 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://i1.sndcdn.com/artworks-ncDI1O5UtDxjzMA6-L3L9zw-t1080x1080.jpg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+5'"
+                                 alt="Eazy-E 1993" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Solista • 1993</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Era It's On (Dr. Dre) 187um Killa</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 6 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://i1.sndcdn.com/artworks-16e714e3-2441-4edf-b7c0-3b0f28259a3d-0-t1080x1080.jpg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+6'"
+                                 alt="Eazy-E Legado" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Legado • 1964–1995</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">El Padrino del Gangsta Rap</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 7 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://i.pinimg.com/originals/ef/8b/98/ef8b98eaf364edce7b83861c9299242d.jpg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+7'"
+                                 alt="Eazy-E Cultura Lowrider" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Cultura • Los Ángeles</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Ícono del West Coast Hip-Hop</h3>
+                        </div>
+                    </div>
+
+                    <!-- GALERÍA FOTO 8 -->
+                    <div onclick="openPhotoModal(this)" class="gallery-photo-card bg-zinc-900 rounded-lg overflow-hidden cursor-pointer">
+                        <div class="aspect-[4/5] bg-zinc-950 overflow-hidden relative">
+                            <img src="https://i.discogs.com/HgEdw6yVEyn1qhAp7nSqb4qfypU05CLWqssJrcv70to/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Mjkx/NzYtMTUyNzg1OTI4/NC0zNDQ1LmpwZWc.jpeg" 
+                                 onerror="this.src='https://placehold.co/600x750/18181c/ffffff?text=Foto+8'"
+                                 alt="Eazy-E Eazy-Duz-It" 
+                                 class="gallery-photo-img w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 bg-zinc-950 border-t-2 border-zinc-800 flex flex-col items-start">
+                            <span class="text-yellow-400 font-mono text-[10px] font-bold uppercase">Debut • 1988</span>
+                            <h3 class="hiphop-heading-sm text-sm uppercase mt-0.5">Gira Eazy-Duz-It</h3>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Compacto -->
+        <footer class="bg-zinc-950 border-t-2 border-yellow-500/60 py-4 px-4 text-center font-mono text-[11px] text-zinc-400">
+            EAZY-E (1964 – 1995) • COMPTON, CALIFORNIA • RUTHLESS RECORDS
+        </footer>
+
+        <!-- Modal al hacer clic en una foto de la galería -->
+        <div id="photo-modal" onclick="closePhotoModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+            <div onclick="event.stopPropagation()" class="max-w-sm w-full bg-zinc-950 border-2 border-yellow-400 rounded-xl overflow-hidden shadow-[6px_6px_0px_#000,10px_10px_0px_#dc2626]">
+                <div class="aspect-[4/5] bg-zinc-950">
+                    <img id="modal-img" src="" alt="Vista ampliada" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3.5 flex items-center justify-between border-t-2 border-zinc-800">
+                    <p id="modal-caption" class="font-marker text-sm text-white uppercase">Eazy-E</p>
+                    <button onclick="closePhotoModal()" class="street-btn px-3 py-1 rounded-md bg-yellow-400 hover:bg-red-600 text-black hover:text-white font-marker text-[11px] uppercase cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA (NAVEGACIÓN, LÍNEA DEL TIEMPO Y SINTETIZADOR)
+         ===================================================================== -->
+    <script>
+        // Mostrar notificación toast sin usar alert()
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Navegar de la pantalla principal de imágenes hacia el resumen
+        function enterMainSite() {
+            const landing = document.getElementById('landing-page');
+            const main = document.getElementById('main-content');
+            if (!landing || !main) return;
+
+            landing.classList.add('fade-out-screen');
+            setTimeout(() => {
+                landing.classList.add('hidden');
+                main.classList.remove('hidden');
+                main.classList.add('fade-in-screen');
+                showSection('resumen');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Regresar a la pantalla de portada con las imágenes flotantes
+        function returnToLanding() {
+            stopWestCoastBeat();
+            const landing = document.getElementById('landing-page');
+            const main = document.getElementById('main-content');
+            if (!landing || !main) return;
+
+            main.classList.add('hidden');
+            landing.classList.remove('hidden', 'fade-out-screen');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Cambiar entre Resumen, Historia, Música, Carrera Musical, Premios, Datos Curiosos y Galería
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            const target = document.getElementById('view-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            const buttons = document.querySelectorAll('.nav-tab-btn');
+            buttons.forEach(btn => {
+                btn.className = 'nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer';
+            });
+
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.className = 'nav-tab-btn street-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-marker uppercase tracking-wider bg-yellow-400 text-black cursor-pointer';
+            }
+
+            if (sectionId === 'historia') {
+                renderTimeline();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =================================================================
+        // LÍNEA DEL TIEMPO INTERACTIVA (HISTORIA DE EAZY-E)
+        // =================================================================
+        const timelineMilestones = [
+            {
+                shortDate: '1964',
+                date: '7 de septiembre de 1964',
+                title: 'Nacimiento en Compton',
+                text: 'Eric Lynn Wright nace en Compton, California, entorno marcado por las tensiones sociales y la actividad de pandillas que posteriormente inspiraría la temática de su música.',
+                tags: ['Compton', 'Orígenes', 'Eric Lynn Wright'],
+                beatTitle: null,
+                beatBpm: null
+            },
+            {
+                shortDate: '1986 - 1987',
+                date: '1986 - 1987',
+                title: 'Ruthless Records y Boyz-n-the-Hood',
+                text: 'Con el capital acumulado en las calles, se asocia con el mánager Jerry Heller para fundar el sello independiente Ruthless Records. Tras el rechazo de otro grupo local a grabar el tema Boyz-n-the-Hood (escrito por Ice Cube y producido por Dr. Dre), Eazy-E decide interpretarlo él mismo, logrando un éxito underground inmediato.',
+                tags: ['Ruthless Records', 'Boyz-n-the-Hood', 'Sello Independiente'],
+                beatTitle: 'Boyz-n-the-Hood (94 BPM)',
+                beatBpm: 94
+            },
+            {
+                shortDate: '1988',
+                date: '1988',
+                title: 'Explosión con N.W.A y debut solista',
+                text: 'Como líder y financista de N.W.A (junto a Dr. Dre, Ice Cube, MC Ren y DJ Yella), lanza el influyente álbum Straight Outta Compton, cuya crudeza provocó incluso una carta de advertencia del FBI por el tema Fuck tha Police. Ese mismo año publica su álbum debut en solitario, Eazy-Duz-It, que superó los dos millones de copias vendidas.',
+                tags: ['N.W.A', 'Straight Outta Compton', 'Eazy-Duz-It'],
+                beatTitle: 'Straight Outta Compton (102 BPM)',
+                beatBpm: 102
+            },
+            {
+                shortDate: '1989 - 1993',
+                date: '1989 - 1993',
+                title: 'Rupturas internas y nuevos talentos',
+                text: 'Disputas contractuales y financieras provocan la salida de Ice Cube en 1989 y de Dr. Dre en 1991, desatando una intensa guerra musical de canciones de ataque. Eazy-E responde con el EP doble platino It\'s On (Dr. Dre) 187um Killa (1993), impulsado por el sencillo Real Muthaphuckkin G\'s, y descubre a la agrupación Bone Thugs-n-Harmony, a quienes firma en Ruthless Records.',
+                tags: ['187um Killa', 'Real Muthaphuckkin G\'s', 'Bone Thugs-n-Harmony'],
+                beatTitle: 'Real Muthaphuckkin Gs (92 BPM)',
+                beatBpm: 92
+            },
+            {
+                shortDate: 'Feb - Mar 1995',
+                date: 'Febrero - Marzo de 1995',
+                title: 'Diagnóstico, reconciliación y fallecimiento',
+                text: 'Ingresa al hospital Cedars-Sinai de Los Ángeles por lo que creía que era un cuadro severo de asma, pero es diagnosticado con VIH/SIDA. Antes de fallecer el 26 de marzo de 1995 a los 30 años por complicaciones derivadas de una neumonía, logra reconciliarse con Ice Cube y Dr. Dre.',
+                tags: ['Legado Eterno', 'Reconciliación', '1995'],
+                beatTitle: 'Str8 Off Tha Streetz (88 BPM)',
+                beatBpm: 88
+            }
+        ];
+
+        let currentTimelineIndex = 0;
+
+        function renderTimeline() {
+            const nodesContainer = document.getElementById('timeline-nodes-container');
+            const verticalList = document.getElementById('timeline-vertical-list');
+            const progressBar = document.getElementById('timeline-progress-bar');
+            const prevBtn = document.getElementById('timeline-prev-btn');
+            const nextBtn = document.getElementById('timeline-next-btn');
+
+            if (!nodesContainer || !verticalList) return;
+
+            const milestone = timelineMilestones[currentTimelineIndex];
+
+            if (progressBar) {
+                const percent = (currentTimelineIndex / (timelineMilestones.length - 1)) * 100;
+                progressBar.style.width = `${percent}%`;
+            }
+
+            if (prevBtn) prevBtn.disabled = currentTimelineIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentTimelineIndex === timelineMilestones.length - 1;
+
+            // Renderizar nodos superiores
+            nodesContainer.innerHTML = timelineMilestones.map((item, idx) => {
+                const isActive = idx === currentTimelineIndex;
+                const isPassed = idx < currentTimelineIndex;
+                return `
+                    <button onclick="selectTimelineStep(${idx})" class="flex flex-col items-center text-center p-1.5 rounded-xl transition cursor-pointer group">
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center font-marker text-xs border-2 transition-all ${
+                            isActive
+                                ? 'bg-yellow-400 text-black border-black scale-110 shadow-[3px_3px_0px_#dc2626]'
+                                : isPassed
+                                    ? 'bg-zinc-800 text-yellow-400 border-yellow-400'
+                                    : 'bg-zinc-950 text-zinc-400 border-zinc-700 group-hover:border-yellow-400'
+                        }">
+                            0${idx + 1}
+                        </span>
+                        <span class="mt-1.5 font-marker text-[11px] uppercase tracking-wide ${isActive ? 'text-yellow-400' : 'text-zinc-300'}">
+                            ${item.shortDate}
+                        </span>
+                        <span class="text-[10px] text-zinc-400 line-clamp-1 mt-0.5">
+                            ${item.title}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Actualizar tarjeta destacada
+            document.getElementById('spotlight-date').textContent = milestone.date;
+            document.getElementById('spotlight-counter').textContent = `Hito ${currentTimelineIndex + 1} de ${timelineMilestones.length}`;
+            document.getElementById('spotlight-title').textContent = milestone.title;
+            document.getElementById('spotlight-text').textContent = milestone.text;
+
+            const tagsEl = document.getElementById('spotlight-tags');
+            tagsEl.innerHTML = milestone.tags.map(tag => `
+                <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 font-mono text-[11px] text-yellow-400">
+                    #${tag}
+                </span>
+            `).join('');
+
+            const beatBtn = document.getElementById('spotlight-beat-btn');
+            if (beatBtn) {
+                if (milestone.beatTitle) {
+                    beatBtn.classList.remove('hidden');
+                    beatBtn.textContent = `▶ Escuchar: ${milestone.beatTitle}`;
+                    beatBtn.onclick = () => playWestCoastBeat(milestone.beatTitle, milestone.beatBpm);
+                } else {
+                    beatBtn.classList.add('hidden');
+                }
+            }
+
+            // Renderizar lista vertical sincronizada
+            verticalList.innerHTML = timelineMilestones.map((item, idx) => {
+                const isActive = idx === currentTimelineIndex;
+                return `
+                    <div onclick="selectTimelineStep(${idx})" class="relative pl-5 pb-1.5 cursor-pointer group">
+                        <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full border-2 transition ${
+                            isActive
+                                ? 'bg-yellow-400 border-black scale-110'
+                                : 'bg-zinc-950 border-zinc-600 group-hover:border-yellow-400'
+                        }"></span>
+                        <div class="p-2.5 rounded-lg border-2 transition ${
+                            isActive
+                                ? 'bg-zinc-950 border-yellow-400 shadow-[3px_3px_0px_#000]'
+                                : 'bg-zinc-950/60 border-zinc-800 hover:border-zinc-600'
+                        }">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="hiphop-heading-sm text-xs sm:text-sm uppercase">
+                                    ${item.title}
+                                </h5>
+                                <span class="text-[11px] font-mono font-bold text-zinc-400">${item.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectTimelineStep(index) {
+            if (index < 0 || index >= timelineMilestones.length) return;
+            currentTimelineIndex = index;
+            renderTimeline();
+        }
+
+        function changeTimelineStep(delta) {
+            selectTimelineStep(currentTimelineIndex + delta);
+        }
+
+        // =================================================================
+        // TARJETAS GIRATORIAS 3D PARA PREMIOS Y RECONOCIMIENTOS
+        // =================================================================
+        function toggleAwardCard(cardElement) {
+            if (!cardElement) return;
+            cardElement.classList.toggle('flipped');
+        }
+
+        // =================================================================
+        // MODAL DE GALERÍA DE FOTOS
+        // =================================================================
+        function openPhotoModal(cardElement) {
+            if (!cardElement) return;
+            const img = cardElement.querySelector('img');
+            const title = cardElement.querySelector('h3');
+            const modal = document.getElementById('photo-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalCaption = document.getElementById('modal-caption');
+
+            if (img && modal && modalImg) {
+                modalImg.src = img.src;
+                modalImg.alt = img.alt || 'Eazy-E';
+                if (modalCaption && title) {
+                    modalCaption.textContent = title.textContent;
+                }
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photo-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closePhotoModal();
+            }
+        });
+
+        // =================================================================
+        // MOTOR DE AUDIO SINTETIZADO ESTILO WEST COAST / G-FUNK (TONE.JS)
+        // =================================================================
+        let isBeatPlaying = false;
+        let beatLoop = null;
+        let kickSynth, snareSynth, bassSynth, leadSynth;
+
+        function initAudioEngine() {
+            if (kickSynth) return;
+
+            kickSynth = new Tone.MembraneSynth({
+                pitchDecay: 0.05,
+                octaves: 6,
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.001, decay: 0.35, sustain: 0.01, release: 0.8 }
+            }).toDestination();
+            kickSynth.volume.value = -2;
+
+            snareSynth = new Tone.NoiseSynth({
+                noise: { type: 'white' },
+                envelope: { attack: 0.001, decay: 0.18, sustain: 0 }
+            }).toDestination();
+            snareSynth.volume.value = -8;
+
+            bassSynth = new Tone.MonoSynth({
+                oscillator: { type: 'sawtooth' },
+                filter: { Q: 3, type: 'lowpass', rolloff: -24 },
+                envelope: { attack: 0.02, decay: 0.2, sustain: 0.4, release: 0.4 },
+                filterEnvelope: { attack: 0.01, decay: 0.2, sustain: 0.2, baseFrequency: 90, octaves: 2.5 }
+            }).toDestination();
+            bassSynth.volume.value = -6;
+
+            leadSynth = new Tone.Synth({
+                oscillator: { type: 'sine' },
+                portamento: 0.08,
+                envelope: { attack: 0.05, decay: 0.2, sustain: 0.7, release: 0.5 }
+            }).toDestination();
+            leadSynth.volume.value = -12;
+        }
+
+        async function playWestCoastBeat(trackTitle, bpm) {
+            try {
+                if (typeof Tone === 'undefined') {
+                    showToast('El sintetizador de audio está cargando...');
+                    return;
+                }
+
+                await Tone.start();
+                initAudioEngine();
+
+                if (beatLoop) {
+                    beatLoop.stop();
+                    beatLoop.dispose();
+                }
+
+                Tone.Transport.bpm.value = bpm || 94;
+
+                const bassNotes = ['C2', null, 'C2', 'Eb2', null, 'G1', 'Bb1', 'C2'];
+                const leadNotes = ['G5', null, 'Eb5', 'F5', 'G5', null, 'Bb5', 'G5'];
+                let step = 0;
+
+                beatLoop = new Tone.Loop((time) => {
+                    const idx = step % 8;
+
+                    if (idx === 0 || idx === 3 || idx === 5) {
+                        kickSynth.triggerAttackRelease('C1', '8n', time);
+                    }
+                    if (idx === 2 || idx === 6) {
+                        snareSynth.triggerAttackRelease('8n', time);
+                    }
+                    if (bassNotes[idx]) {
+                        bassSynth.triggerAttackRelease(bassNotes[idx], '8n', time);
+                    }
+                    if (leadNotes[idx] && step % 16 < 8) {
+                        leadSynth.triggerAttackRelease(leadNotes[idx], '8n', time);
+                    }
+
+                    step++;
+                }, '8n');
+
+                beatLoop.start(0);
+                Tone.Transport.start();
+                isBeatPlaying = true;
+
+                const titleEl = document.getElementById('now-playing-title');
+                const bpmEl = document.getElementById('now-playing-bpm');
+                const spinnerEl = document.getElementById('vinyl-spinner');
+                if (titleEl) titleEl.textContent = trackTitle;
+                if (bpmEl) bpmEl.textContent = `Reproduciendo ritmo a ${bpm} BPM`;
+                if (spinnerEl) spinnerEl.classList.add('animate-spin-slow', 'border-yellow-500');
+
+                ['nav-beat-dot', 'nav-beat-dot-mobile'].forEach(id => {
+                    const dot = document.getElementById(id);
+                    if (dot) {
+                        dot.classList.remove('bg-zinc-500');
+                        dot.classList.add('bg-yellow-500', 'animate-ping');
+                    }
+                });
+                const btnText = document.getElementById('nav-beat-text');
+                if (btnText) btnText.textContent = 'Pausar Beat';
+
+                showToast(`Reproduciendo: ${trackTitle}`);
+            } catch (error) {
+                showToast('Haz clic nuevamente para activar el audio');
+            }
+        }
+
+        function stopWestCoastBeat() {
+            if (beatLoop) {
+                beatLoop.stop();
+            }
+            if (typeof Tone !== 'undefined' && Tone.Transport) {
+                Tone.Transport.stop();
+            }
+            isBeatPlaying = false;
+
+            const spinner = document.getElementById('vinyl-spinner');
+            if (spinner) spinner.classList.remove('animate-spin-slow', 'border-yellow-500');
+            
+            ['nav-beat-dot', 'nav-beat-dot-mobile'].forEach(id => {
+                const dot = document.getElementById(id);
+                if (dot) {
+                    dot.classList.remove('bg-yellow-500', 'animate-ping');
+                    dot.classList.add('bg-zinc-500');
+                }
+            });
+            const btnText = document.getElementById('nav-beat-text');
+            if (btnText) btnText.textContent = 'Beat West Coast';
+        }
+
+        function toggleGlobalBeat() {
+            if (isBeatPlaying) {
+                stopWestCoastBeat();
+                showToast('Ritmo detenido');
+            } else {
+                playWestCoastBeat('Compton Classic Instrumental • 94 BPM', 94);
+            }
+        }
+    </script>
+</body>
+</html>
